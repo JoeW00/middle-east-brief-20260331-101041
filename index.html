@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中東戰爭每日情報簡報 — 2026年3月31日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0e17;
+  --bg-card: #111827;
+  --bg-table-header: #1e293b;
+  --bg-table-odd: #0f172a;
+  --bg-table-even: #111827;
+  --bg-table-hover: #1a2332;
+  --border: #1e293b;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-heading: #f1f5f9;
+  --accent-red: #ef4444;
+  --accent-green: #22c55e;
+  --accent-blue: #3b82f6;
+  --accent-amber: #f59e0b;
+  --accent-cyan: #06b6d4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.8;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 3rem 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-amber), var(--accent-red));
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.header .date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--accent-cyan);
+}
+
+.header .subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--accent-blue);
+  display: inline-block;
+}
+
+/* Escalation indicators */
+.indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.indicator-item {
+  background: var(--bg-table-odd);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.indicator-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.indicator-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.indicator-value.red { color: var(--accent-red); }
+.indicator-value.amber { color: var(--accent-amber); }
+.indicator-value.green { color: var(--accent-green); }
+
+.assessment-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  margin-top: 0.5rem;
+}
+
+.assessment-text strong {
+  color: var(--text-primary);
+}
+
+/* Summary */
+.summary-text {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--text-primary);
+}
+
+/* Tables */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 800px;
+}
+
+thead th {
+  background: var(--bg-table-header);
+  color: var(--text-heading);
+  font-weight: 600;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--accent-blue);
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+tbody tr:nth-child(odd) { background: var(--bg-table-odd); }
+tbody tr:nth-child(even) { background: var(--bg-table-even); }
+tbody tr:hover { background: var(--bg-table-hover); }
+
+tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.7;
+}
+
+tbody td:first-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  width: 2.5rem;
+}
+
+/* Direction indicators in tables */
+.dir-red { color: var(--accent-red); }
+.dir-green { color: var(--accent-green); }
+.dir-neutral { color: var(--text-secondary); }
+
+/* Links */
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+a:hover {
+  border-bottom-color: var(--accent-cyan);
+}
+
+/* Strategic implications */
+.implications-list {
+  list-style: none;
+  padding: 0;
+}
+
+.implications-list li {
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  background: var(--bg-table-odd);
+  border-left: 3px solid var(--accent-amber);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.9;
+  font-size: 0.9rem;
+}
+
+.implications-list li strong {
+  color: var(--accent-amber);
+}
+
+/* Sources */
+.sources-list {
+  list-style: none;
+  padding: 0;
+  columns: 1;
+}
+
+.sources-list li {
+  padding: 0.4rem 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.sources-list li::before {
+  content: '\2192';
+  margin-right: 0.5rem;
+  color: var(--accent-blue);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+/* Importance badge */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-major { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+.badge-medium { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+
+/* Data highlight */
+.data {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+/* Print styles */
+@media print {
+  body { background: #fff; color: #1a1a1a; padding: 1rem; }
+  .card { border: 1px solid #ccc; background: #fff; }
+  .header { background: #f5f5f5; }
+  .header::before { background: #333; }
+  .header h1 { color: #111; }
+  .header .date { color: #444; }
+  thead th { background: #e5e5e5; color: #111; border-bottom-color: #333; }
+  tbody tr:nth-child(odd) { background: #fafafa; }
+  tbody tr:nth-child(even) { background: #fff; }
+  tbody tr:hover { background: #fff; }
+  a { color: #0066cc; }
+  .indicator-item { background: #f5f5f5; border-color: #ccc; }
+  .implications-list li { background: #f9f9f9; border-left-color: #e67e22; }
+  .indicator-value.red { color: #c0392b; }
+  .indicator-value.amber { color: #d35400; }
+  .indicator-value.green { color: #27ae60; }
+}
+
+@media (max-width: 768px) {
+  body { padding: 1rem 0.5rem; }
+  .card { padding: 1.2rem; }
+  .header { padding: 2rem 1rem; }
+  .header h1 { font-size: 1.3rem; }
+  .indicator-grid { grid-template-columns: 1fr; }
+  table { font-size: 0.78rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>中東戰爭每日情報簡報</h1>
+  <div class="date">2026-03-31 | DAY 31 — 美以對伊朗戰爭</div>
+  <div class="subtitle">MIDDLE EAST CONFLICT DAILY INTELLIGENCE BRIEF</div>
+</div>
+
+<!-- 局勢升級指標 -->
+<div class="card">
+  <h2>局勢升級指標（過去 24–48 小時）</h2>
+  <div class="indicator-grid">
+    <div class="indicator-item">
+      <span class="indicator-label">整體衝突走向</span>
+      <span class="indicator-value red">🔴 升級</span>
+    </div>
+    <div class="indicator-item">
+      <span class="indicator-label">未來 7 日升級風險</span>
+      <span class="indicator-value red">高</span>
+    </div>
+    <div class="indicator-item">
+      <span class="indicator-label">區域外溢風險</span>
+      <span class="indicator-value red">高</span>
+    </div>
+  </div>
+  <p class="assessment-text">
+    <strong>評估依據：</strong>川普於3月30日發出最後通牒，威脅若荷莫茲海峽（Strait of Hormuz）未立即重新開放將「徹底摧毀」伊朗能源基礎設施；胡塞武裝（Houthis）於3月28日正式加入戰爭，對以色列發射彈道飛彈，並暗示可能封鎖曼德海峽（Bab al-Mandeb）；納坦雅胡（Netanyahu）下令擴大黎巴嫩南部地面行動。三條戰線同時升級，使未來一週衝突進一步擴大的風險顯著上升。
+  </p>
+</div>
+
+<!-- 摘要 -->
+<div class="card">
+  <h2>摘要</h2>
+  <p class="summary-text">
+    美以對伊朗戰爭進入第<span class="data">31</span>天，局勢持續惡化。川普於3月30日在 Truth Social 發文，威脅若伊朗不立即重開荷莫茲海峽並達成和平協議，美國將「徹底摧毀」伊朗的發電廠、油井、哈爾克島（Kharg Island）甚至海水淡化廠。葉門胡塞武裝於3月28日正式參戰，向以色列發射彈道飛彈，開闢第四條戰線，其副資訊部長聲明封鎖曼德海峽「在選項之中」。納坦雅胡於3月29日下令擴大黎巴嫩南部安全緩衝區，以色列第<span class="data">146</span>師向泰爾（Tyre）以南推進。布蘭特原油逼近每桶<span class="data">$120</span>美元，月漲幅達<span class="data">60%</span>，為1990年以來最大。外交方面，伊朗稱美方15點和平方案「過度且不合理」，而白宮聲稱「談判持續進行」。
+  </p>
+</div>
+
+<!-- 表一 — 關鍵事件與觀點 -->
+<div class="card">
+  <h2>表一 — 關鍵事件與觀點</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>戰爭走向</th>
+          <th>重要性</th>
+          <th>來源</th>
+          <th>事件</th>
+          <th>重點摘要</th>
+          <th>戰略影響</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="dir-red">🔴</td>
+          <td><span class="badge badge-major">重大</span></td>
+          <td><a href="https://www.cnbc.com/2026/03/30/trump-iran-war-obliterate-kharg-island-strait-of-hormuz-peace-deal.html" target="_blank">CNBC</a> / <a href="https://www.pbs.org/newshour/world/trump-issues-new-threat-to-irans-energy-infrastructure-if-a-ceasefire-isnt-reached-shortly" target="_blank">PBS</a></td>
+          <td>川普威脅摧毀伊朗能源基礎設施</td>
+          <td>川普3月30日發文稱若荷莫茲海峽未立即重開，將「徹底摧毀」伊朗油井、發電廠與哈爾克島。</td>
+          <td>大幅升高全面經濟戰風險，若付諸實行將造成伊朗人道災難並進一步推升全球油價至歷史新高。</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="dir-red">🔴</td>
+          <td><span class="badge badge-major">重大</span></td>
+          <td><a href="https://www.aljazeera.com/news/2026/3/28/yemens-houthis-claim-responsibility-for-a-missile-attack-on-israel-2" target="_blank">半島電視台（Al Jazeera）</a> / <a href="https://time.com/article/2026/03/28/iran-war-news-houthis-israel/" target="_blank">Time</a></td>
+          <td>胡塞武裝正式加入戰爭</td>
+          <td>胡塞武裝3月28日向以色列發射彈道飛彈，其副資訊部長稱封鎖曼德海峽「在選項之中」。</td>
+          <td>戰爭擴展至第四條戰線，若曼德海峽遭封鎖，全球貿易將面臨荷莫茲與曼德雙重海峽危機。</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="dir-red">🔴</td>
+          <td><span class="badge badge-major">重大</span></td>
+          <td><a href="https://www.nbcnews.com/world/lebanon/lebanon-expanded-ground-campaign-rcna265691" target="_blank">NBC News</a> / <a href="https://www.aljazeera.com/news/2026/3/29/netanyahu-announces-expansion-of-security-buffer-zone-in-south-lebanon" target="_blank">半島電視台</a></td>
+          <td>納坦雅胡下令擴大黎巴嫩入侵</td>
+          <td>以色列第146師向泰爾以南推進，擴大安全緩衝區，黎巴嫩已逾<span class="data">100萬</span>人流離失所。</td>
+          <td>以色列在黎巴嫩戰線擴大將分散軍事資源，同時加劇人道危機與國際社會施壓。</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="dir-neutral">⚪</td>
+          <td><span class="badge badge-medium">中等</span></td>
+          <td><a href="https://www.cnn.com/2026/03/26/world/live-news/iran-war-us-israel-trump" target="_blank">CNN</a> / <a href="https://www.aljazeera.com/news/2026/3/25/iran-calls-us-proposal-to-end-war-maximalist-unreasonable" target="_blank">半島電視台</a></td>
+          <td>美伊外交談判陷入僵局</td>
+          <td>白宮稱「談判持續」，但伊朗稱美方15點方案「過度且不合理」，伊朗外交部指美國「在自言自語」。</td>
+          <td>短期內達成停火的可能性極低，外交窗口雖未完全關閉但正快速縮小。</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="dir-red">🔴</td>
+          <td><span class="badge badge-medium">中等</span></td>
+          <td><a href="https://www.npr.org/2026/03/28/nx-s1-5764720/iran-war-one-month" target="_blank">NPR</a> / <a href="https://www.pbs.org/newshour/nation/iranian-attack-on-saudi-base-injures-u-s-troops-as-more-american-forces-arrive-in-the-middle-east" target="_blank">PBS</a></td>
+          <td>伊朗飛彈襲擊沙烏地美軍基地</td>
+          <td>3月27日伊朗以<span class="data">6</span>枚彈道飛彈與<span class="data">29</span>架無人機攻擊蘇丹王子空軍基地，至少<span class="data">15</span>名美軍受傷。</td>
+          <td>伊朗持續對美軍前沿基地施壓，美國傷亡數字上升可能影響國內輿論與決策方向。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 表二 — 各戰略行為者傷亡與兵力變化 -->
+<div class="card">
+  <h2>表二 — 各戰略行為者傷亡與兵力變化</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>行為者</th>
+          <th>軍事傷亡（陣亡/受傷總計）</th>
+          <th>軍事24小時變化</th>
+          <th>平民傷亡（總計）</th>
+          <th>平民24小時變化</th>
+          <th>傷亡總計</th>
+          <th>兵力變化</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>美國</td>
+          <td><span class="data">15</span> 陣亡 / <span class="data">300+</span> 受傷</td>
+          <td>無新增陣亡；沙烏地基地傷員持續治療中</td>
+          <td>無直接平民傷亡</td>
+          <td>—</td>
+          <td><span class="data">~315+</span></td>
+          <td>持續增派兵力至中東戰區</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>以色列</td>
+          <td><span class="data">20</span> 陣亡 / <span class="data">6,008</span> 受傷</td>
+          <td>黎巴嫩南部地面行動持續，零星傷亡</td>
+          <td>以色列境內平民傷亡有限</td>
+          <td>1人受傷（化工廠遭伊朗飛彈襲擊）</td>
+          <td><span class="data">~6,028+</span></td>
+          <td>第146師擴大黎巴嫩緩衝區行動</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>伊朗及伊朗陣營代理武裝</td>
+          <td>伊朗：估計數千（軍事設施為主要打擊目標）<br>真主黨（Hezbollah）：未公開</td>
+          <td>班達爾海米爾（Bandar Khamir）港口遭轟炸，<span class="data">5</span>人死亡</td>
+          <td>伊朗：<span class="data">1,500+</span>平民死亡（含<span class="data">200+</span>兒童）<br>黎巴嫩：<span class="data">1,189</span>人死亡（含<span class="data">124</span>兒童）</td>
+          <td>黎巴嫩持續有新增傷亡</td>
+          <td><span class="data">伊朗：1,937+ 死亡、24,800+ 受傷</span><br><span class="data">黎巴嫩：1,189 死亡、3,400+ 受傷</span></td>
+          <td>胡塞武裝正式加入戰爭；真主黨維持日均<span class="data">39</span>波次攻擊頻率</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>其他區域行為者</td>
+          <td>伊拉克：~<span class="data">100</span>人死亡<br>阿聯酋：<span class="data">10</span>人死亡<br>卡達：<span class="data">7</span>人死亡</td>
+          <td>無新數據</td>
+          <td>敘利亞：<span class="data">12.5萬</span>難民自黎巴嫩越境</td>
+          <td>持續增加中</td>
+          <td><span class="data">~117+</span></td>
+          <td>敘利亞加強邊境防禦；沙烏地承受伊朗飛彈攻擊壓力</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 表三 — 軍事實力與武器庫快照 -->
+<div class="card">
+  <h2>表三 — 軍事實力與武器庫快照</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>國家</th>
+          <th>軍事總員額</th>
+          <th>海軍艦艇</th>
+          <th>飛彈武器庫（估計）</th>
+          <th>戰鬥機</th>
+          <th>24小時變化</th>
+          <th>來源</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>美國</td>
+          <td><span class="data">~210萬</span><br>（現役130萬＋後備80萬）</td>
+          <td><span class="data">~490</span> 艘</td>
+          <td>數千枚戰斧巡弋飛彈＋洲際彈道飛彈</td>
+          <td><span class="data">~2,700</span> 架</td>
+          <td>持續向中東增派航母打擊群；沙烏地基地數架加油機受損</td>
+          <td><a href="https://www.globalfirepower.com/country-military-strength-detail.php?country_id=united-states-of-america" target="_blank">GlobalFirepower</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>以色列</td>
+          <td><span class="data">~73萬</span><br>（現役17萬＋後備56萬）</td>
+          <td><span class="data">~67</span> 艘</td>
+          <td>數百枚長程飛彈（含據報核武庫）</td>
+          <td><span class="data">~339</span> 架</td>
+          <td>第146師深入黎巴嫩推進</td>
+          <td><a href="https://www.iiss.org/publications/the-military-balance" target="_blank">IISS</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>伊朗</td>
+          <td><span class="data">~101萬</span><br>（現役61萬＋後備40萬，含革命衛隊）</td>
+          <td><span class="data">~101</span> 艘</td>
+          <td><span class="data">3,000+</span>枚彈道與巡弋飛彈（戰前估計，戰損未知）</td>
+          <td><span class="data">~186</span> 架（老舊機型為主）</td>
+          <td>飛彈武器庫因一個月戰爭持續消耗；荷莫茲海峽封鎖維持中</td>
+          <td><a href="https://www.britannica.com/event/2026-Iran-Conflict" target="_blank">Britannica</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 戰略意涵 -->
+<div class="card">
+  <h2>戰略意涵</h2>
+  <ul class="implications-list">
+    <li><strong>衝突擴大軌跡明確：</strong>胡塞武裝加入戰爭開闢第四條戰線，加上川普對伊朗能源基礎設施的最後通牒，戰爭正從有限軍事打擊演變為全面經濟與軍事對抗。若曼德海峽也遭封鎖，全球將面臨荷莫茲與曼德兩大海峽同時中斷的前所未有局面，衝擊全球約<span class="data">30%</span>的海運石油貿易。</li>
+    <li><strong>停火機率持續下降：</strong>伊朗明確拒絕美方和平方案為「過度且不合理」，同時持續對美軍基地與以色列發動飛彈攻擊，顯示其戰略意志未動搖。川普的最後通牒式外交反而縮小了伊朗的談判空間。中國與阿曼的斡旋努力雖在持續，但雙方立場差距甚大，短期停火的可能性不超過<span class="data">20%</span>。</li>
+    <li><strong>區域外溢風險升至最高：</strong>黎巴嫩地面戰擴大（<span class="data">100萬</span>人流離失所）、伊拉克持續遭受攻擊、沙烏地美軍基地屢遭襲擊、敘利亞邊境難民潮湧入——衝突已實質外溢至至少<span class="data">5</span>個國家。布蘭特原油月漲<span class="data">60%</span>的歷史紀錄顯示，經濟外溢效應正對全球能源安全構成1970年代以來最嚴峻的挑戰。</li>
+  </ul>
+</div>
+
+<!-- 資料來源 -->
+<div class="card">
+  <h2>資料來源</h2>
+  <ul class="sources-list">
+    <li><a href="https://www.cnn.com/2026/03/30/world/live-news/iran-war-us-israel-trump" target="_blank">CNN — 川普威脅「摧毀」伊朗能源設施，德黑蘭稱美方方案「不切實際」</a></li>
+    <li><a href="https://www.cnn.com/2026/03/28/world/live-news/iran-war-us-israel-trump" target="_blank">CNN — 第29天：伊朗支持的胡塞武裝加入戰爭，向以色列發射飛彈</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/3/28/iran-war-what-is-happening-on-day-29-of-us-israel-attacks" target="_blank">半島電視台 — 美以對伊朗戰爭第29天動態</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/3/1/us-israel-attacks-on-iran-death-toll-and-injuries-live-tracker" target="_blank">半島電視台 — 美以攻擊伊朗傷亡即時追蹤</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/3/29/netanyahu-announces-expansion-of-security-buffer-zone-in-south-lebanon" target="_blank">半島電視台 — 納坦雅胡下令擴大黎巴嫩南部安全緩衝區</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/3/29/houthis-open-new-front-in-iran-war-will-yemeni-group-block-bab-al-mandeb" target="_blank">半島電視台 — 胡塞武裝開闢新戰線：是否將封鎖曼德海峽？</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/3/25/iran-calls-us-proposal-to-end-war-maximalist-unreasonable" target="_blank">半島電視台 — 伊朗稱美國終戰提案「極端且不合理」</a></li>
+    <li><a href="https://www.cnbc.com/2026/03/30/trump-iran-war-obliterate-kharg-island-strait-of-hormuz-peace-deal.html" target="_blank">CNBC — 川普稱將摧毀伊朗油井與哈爾克島</a></li>
+    <li><a href="https://www.npr.org/2026/03/28/nx-s1-5764720/iran-war-one-month" target="_blank">NPR — 伊朗支持的胡塞武裝加入戰爭，逾12名美軍在沙烏地基地受傷</a></li>
+    <li><a href="https://www.npr.org/2026/03/30/nx-s1-5765967/trump-iran-israel-lebanon-kharg-island-oil" target="_blank">NPR — 伊朗襲擊沙烏地基地傷及美軍與珍貴戰機</a></li>
+    <li><a href="https://www.pbs.org/newshour/world/a-houthi-missile-attack-on-israel-raises-concerns-about-red-sea-shipping-routes-being-blocked" target="_blank">PBS — 胡塞飛彈攻擊以色列引發紅海航運擔憂</a></li>
+    <li><a href="https://www.nbcnews.com/world/lebanon/lebanon-expanded-ground-campaign-rcna265691" target="_blank">NBC News — 納坦雅胡表示以色列將擴大黎巴嫩南部入侵</a></li>
+    <li><a href="https://www.washingtonpost.com/world/2026/03/27/gaza-hamas-disarmament-israel-trump-weapons-ceasefire/9082f182-29f2-11f1-a0f2-3ba4c9fe08ac_story.html" target="_blank">華盛頓郵報 — 哈瑪斯考慮加薩繳械提案</a></li>
+    <li><a href="https://www.washingtonpost.com/business/2026/03/28/iran-israel-us-houthis-yemen/9d6c5e52-2ac3-11f1-a0f2-3ba4c9fe08ac_story.html" target="_blank">華盛頓郵報 — 胡塞飛彈攻擊引發紅海航運恐慌</a></li>
+    <li><a href="https://time.com/article/2026/03/28/iran-war-news-houthis-israel/" target="_blank">Time — 胡塞武裝加入伊朗戰爭：你需要知道的事</a></li>
+    <li><a href="https://www.axios.com/2026/03/30/iran-war-houthis-yemen-red-sea" target="_blank">Axios — 胡塞加入伊朗戰爭對石油與航運危機的意涵</a></li>
+    <li><a href="https://news.un.org/en/story/2026/03/1167124" target="_blank">聯合國新聞 — 聯合國秘書長呼籲中東停火、回歸外交</a></li>
+    <li><a href="https://news.cgtn.com/news/2026-03-27/One-month-on-How-is-China-working-to-defuse-Middle-East-tensions--1LRopgPkcco/p.html" target="_blank">CGTN — 一個月後：中國如何化解中東緊張局勢？</a></li>
+    <li><a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10521/" target="_blank">英國下議院圖書館 — 美以攻擊伊朗簡報</a></li>
+    <li><a href="https://www.iea.org/reports/oil-market-report-march-2026" target="_blank">國際能源署（IEA）— 2026年3月石油市場報告</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/2026_Iran_war" target="_blank">維基百科 — 2026年伊朗戰爭</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis" target="_blank">維基百科 — 2026年荷莫茲海峽危機</a></li>
+  </ul>
+</div>
+
+<div class="footer">
+  中東戰爭每日情報簡報 | 2026-03-31 | 本報告僅供參考，不構成任何投資或政策建議
+</div>
+
+</div>
+</body>
+</html>
